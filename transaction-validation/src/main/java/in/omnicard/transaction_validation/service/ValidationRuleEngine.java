@@ -1,6 +1,7 @@
-package in.omnicard.transaction_validation.service.ruleengine;
+package in.omnicard.transaction_validation.service;
 
 import in.omnicard.transaction_validation.dto.TransactionRequest;
+import in.omnicard.transaction_validation.entity.ValidationRule;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -15,9 +16,9 @@ public class ValidationRuleEngine {
         this.ruleValidators = ruleValidators;
     }
 
-    public List<String> validate(TransactionRequest transactionRequest) {
+    public List<String> validate(TransactionRequest transactionRequest, ValidationRule validationRule) {
         return ruleValidators.stream()
-                .map(v->v.validate(transactionRequest))
+                .map(v->v.validate(transactionRequest,validationRule))
                 .filter(Optional::isPresent)
                 .map(Optional::get)
                 .collect(Collectors.toList());

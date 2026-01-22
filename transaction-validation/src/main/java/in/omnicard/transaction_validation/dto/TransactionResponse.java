@@ -24,4 +24,20 @@ public class TransactionResponse {
                 new ErrorResponse(errorCode,"Transaction blocked due to rule violation") {
                 });
     }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public ErrorResponse getError() {
+        return error;
+    }
+
+    public void setError(ErrorResponse error) {
+        this.error = error;
+    }
 }

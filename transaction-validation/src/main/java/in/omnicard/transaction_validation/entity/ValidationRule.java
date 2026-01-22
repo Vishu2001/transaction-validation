@@ -2,6 +2,7 @@ package in.omnicard.transaction_validation.entity;
 
 import in.omnicard.transaction_validation.entity.enums.ChannelType;
 import in.omnicard.transaction_validation.entity.enums.RuleStatus;
+import in.omnicard.transaction_validation.entity.enums.RuleType;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
@@ -14,7 +15,11 @@ public class ValidationRule {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String ruleType;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private RuleType ruleType;
+
+
     private BigDecimal ruleValue;
 
     @Enumerated(EnumType.STRING)
@@ -26,7 +31,7 @@ public class ValidationRule {
     public ValidationRule() {
     }
 
-    public ValidationRule(Long id, String ruleType, BigDecimal ruleValue, ChannelType channel, RuleStatus status) {
+    public ValidationRule(Long id, RuleType ruleType, BigDecimal ruleValue, ChannelType channel, RuleStatus status) {
         this.id = id;
         this.ruleType = ruleType;
         this.ruleValue = ruleValue;
@@ -42,11 +47,11 @@ public class ValidationRule {
         this.id = id;
     }
 
-    public String getRuleType() {
+    public RuleType getRuleType() {
         return ruleType;
     }
 
-    public void setRuleType(String ruleType) {
+    public void setRuleType(RuleType ruleType) {
         this.ruleType = ruleType;
     }
 
